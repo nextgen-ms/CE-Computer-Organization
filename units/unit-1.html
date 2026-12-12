@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 1: مقدمة في تنظيم الحاسب | Computer Organization</title>
+<meta name="description" content="الصورة الكبيرة: الوحدات الوظيفية للحاسب، وكيف ترتبط ببعضها عبر الـ Bus، وكيف يُنفَّذ البرنامج وتُقاس سرعته.">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ngx-theme')||'dark')}catch(e){}</script>
+</head>
+<body style="--c:#3b82f6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="aM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--orange)"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--purple)"/></marker>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Organization</small></span></a>
+  <nav class="nav" id="nav"><a href="../index.html">الرئيسية</a><a href="../index.html#units">كل الوحدات</a><a href="../index.html#contact">تواصل</a></nav>
+  <div class="tools"><button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="pbar" id="pbar"></div>
+</div></header>
+<section class="uhero"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="../index.html">الرئيسية</a> ‹ <a href="../index.html#units">الوحدات</a> ‹ الوحدة 1</div>
+    <div class="en2">UNIT 1 • Introduction to Computer Organization</div>
+    <h1>مقدمة في تنظيم الحاسب</h1>
+    <p>الصورة الكبيرة: الوحدات الوظيفية للحاسب، وكيف ترتبط ببعضها عبر الـ Bus، وكيف يُنفَّذ البرنامج وتُقاس سرعته.</p>
+  </div>
+  <div class="big">01</div>
+</div></section>
+<div class="wrap layout">
+<aside class="toc"><h4>📚 دروس الوحدة</h4><div class="l" id="tocList"></div></aside>
+<main class="main">
+<div class="goals rv"><h2>🎯 أهداف الوحدة</h2><p style="color:var(--muted);margin-bottom:8px">في نهاية هذه الوحدة ستكون قادرًا على:</p><ul><li>التفريق بين <e>Computer Organization</e> و<e>Computer Organization</e>.</li><li>التعرّف على الوحدات الوظيفية الخمس للحاسب وتدفّق البيانات والتحكم بينها.</li><li>فهم هيكل الـ <e>Bus</e> وحساب سعة العنونة <e>Address Space</e>.</li><li>تتبّع تنفيذ البرنامج المخزّن في الذاكرة.</li><li>حساب الأداء بمعادلة <e>CPU Time</e> وتطبيق قانون <e>Amdahl</e>.</li></ul></div>
+<section class="lesson rv" id="l1" data-n="1.1" data-t="ما المقصود بتنظيم الحاسب؟">
+<div class="lh"><span class="ln">1.1</span><h2>ما المقصود بتنظيم الحاسب؟<small>Computer Organization vs Architecture</small></h2></div>
+<p>إذا كانت <k>Computer Architecture</k> تصف الحاسب كما يراه المبرمج (مجموعة الأوامر، وعدد المسجّلات، وأنماط العنونة)، فإن <k>Computer Organization</k> تصف <mark>كيف يُنفَّذ ذلك في العتاد</mark>: الوحدات الداخلية، والتوصيلات بينها، وإشارات التحكم، ونوع الذاكرة، وتقنية الـ Pipeline.</p>
+<div class="two"><div class="mini o"><h4>Architecture</h4>«ماذا يفعل الحاسب؟»<br>مثال: يوجد أمر <code>ADD</code> يجمع مسجّلين.</div><div class="mini g"><h4>Organization</h4>«كيف يفعل ذلك؟»<br>مثال: يُنفَّذ الجمع بدائرة <e>Carry-Lookahead Adder</e> وتفتح إشارة التحكم المسار إلى الـ <e>ALU</e>.</div></div><figure class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="levels"><rect class="bx c " x="180" y="10" width="340" height="44" rx="10"/><text class="tx tb " x="350.0" y="32.0">التطبيقات Applications</text><rect class="bx  " x="180" y="66" width="340" height="44" rx="10"/><text class="tx tb " x="350.0" y="88.0">نظام التشغيل Operating System</text><rect class="bx o " x="180" y="122" width="340" height="44" rx="10"/><text class="tx tb to" x="350.0" y="144.0">Architecture: ما يراه المبرمج (ISA)</text><rect class="bx g " x="180" y="178" width="340" height="44" rx="10"/><text class="tx tb tg" x="350.0" y="200.0">Organization: تنفيذ العتاد (Control, ALU, Bus, Memory)</text><path class="ln b flow" d="M350,54V66" marker-end="url(#aB)" /><path class="ln b flow" d="M350,110V122" marker-end="url(#aB)" /><path class="ln b flow" d="M350,166V178" marker-end="url(#aB)" /><text class="tx ts to" x="610" y="144" >ما يتعلّمه المبرمج</text><text class="tx ts tg" x="610" y="200" >ما تعلّمه هذه المادة</text><path class="ln g" d="M530,178V222M525,178H530M525,222H530"/></svg><figcaption>تنظيم الحاسب هو الطبقة التي تحوّل الـ ISA إلى عتاد يعمل</figcaption></figure><div class="co note"><b class="t">📌 ملاحظة</b>يمكن لمعالجين مختلفين أن يشتركا في الـ <e>Architecture</e> نفسها ويختلفا تمامًا في الـ <e>Organization</e>، مثل معالجات <e>x86</e> من Intel وAMD.</div>
+</section>
+<section class="lesson rv" id="l2" data-n="1.2" data-t="الوحدات الوظيفية الخمس">
+<div class="lh"><span class="ln">1.2</span><h2>الوحدات الوظيفية الخمس<small>Functional Units</small></h2></div>
+<p>مهما كان حجم الحاسب، فإنه يتكوّن من خمس وحدات وظيفية:</p>
+<ol><li><k>Input</k>: إدخال البيانات والبرامج (لوحة المفاتيح، الماوس).</li><li><k>Memory</k>: تخزين البرامج والبيانات.</li><li><k>ALU</k> <e>(Arithmetic Logic Unit)</e>: تنفيذ العمليات الحسابية والمنطقية.</li><li><k>Control Unit</k>: تنسيق عمل كل الوحدات بإشارات تحكم زمنية.</li><li><k>Output</k>: إخراج النتائج (الشاشة، الطابعة).</li></ol><figure class="fig"><svg viewBox="0 0 700 245" role="img" aria-label="functional units"><rect class="bx o " x="230" y="10" width="240" height="52" rx="10"/><text class="tx tb to" x="350.0" y="36.0">Control Unit</text><rect class="bx c " x="30" y="110" width="130" height="66" rx="10"/><text class="tx tb " x="95.0" y="143.0">Input</text><rect class="bx p " x="210" y="110" width="150" height="66" rx="10"/><text class="tx tb " x="285.0" y="143.0">Memory</text><rect class="bx g " x="410" y="110" width="130" height="66" rx="10"/><text class="tx tb " x="475.0" y="143.0">ALU</text><rect class="bx k " x="580" y="110" width="100" height="66" rx="10"/><text class="tx tb " x="630.0" y="143.0">Output</text><path class="ln b flow" d="M160,143H210" marker-end="url(#aB)" /><path class="ln b flow" d="M360,143H410" marker-end="url(#aB)" /><path class="ln b flow" d="M540,143H580" marker-end="url(#aB)" /><path class="ln b flow" d="M410,160H360" marker-end="url(#aB)" /><path class="ln o flow" d="M350,62V110" marker-end="url(#aO)" style="stroke-dasharray:5 5"/><path class="ln o flow" d="M300,62L120,110" marker-end="url(#aO)" /><path class="ln o flow" d="M440,62L475,110" marker-end="url(#aO)" /><path class="ln o flow" d="M470,40H640V110" marker-end="url(#aO)" /><circle r="5" class="dot "><animateMotion dur="2s" repeatCount="indefinite" path="M160,143H210"/></circle><circle r="5" class="dot c"><animateMotion dur="2.4s" repeatCount="indefinite" path="M360,143H410"/></circle><circle r="5" class="dot g"><animateMotion dur="2.8s" repeatCount="indefinite" path="M540,143H580"/></circle><text class="tx ts tm" x="350" y="205" >الخط الأزرق: بيانات Data • الخط البرتقالي: إشارات تحكم Control</text><text class="tx ts tm" x="350" y="228" >(Processor = Control Unit + ALU + Registers)</text></svg><figcaption>تتحرّك البيانات (النقاط) بين الوحدات بينما تدير وحدة التحكم العمل</figcaption></figure><div class="co tip"><b class="t">✔ تذكّر</b>تُسمّى الـ <e>ALU</e> مع وحدة التحكم والمسجّلات معًا <k>المعالج Processor (CPU)</k>.</div>
+</section>
+<section class="lesson rv" id="l3" data-n="1.3" data-t="الـ Bus وسعة العنونة">
+<div class="lh"><span class="ln">1.3</span><h2>الـ Bus وسعة العنونة<small>Bus Structure & Address Space</small></h2></div>
+<p>الـ <k>Bus</k> هو مجموعة خطوط مشتركة تنقل المعلومات بين الوحدات. وهو ثلاثة أنواع:</p>
+<div class="tw"><table><tr><th>النوع</th><th>الوظيفة</th><th>الاتجاه</th></tr><tr><td class="l"><e>Address Bus</e></td><td>يحمل عنوان الموضع المطلوب</td><td>من الـ CPU فقط</td></tr><tr><td class="l"><e>Data Bus</e></td><td>يحمل البيانات نفسها</td><td>اتجاهان</td></tr><tr><td class="l"><e>Control Bus</e></td><td>يحمل إشارات مثل Read وWrite وClock</td><td>اتجاهان</td></tr></table></div><figure class="fig"><svg viewBox="0 0 700 225" role="img" aria-label="bus"><rect class="bx o " x="20" y="10" width="110" height="44" rx="10"/><text class="tx tb " x="75.0" y="32.0">CPU</text><rect class="bx p " x="160" y="10" width="120" height="44" rx="10"/><text class="tx tb " x="220.0" y="32.0">Memory</text><rect class="bx k " x="310" y="10" width="120" height="44" rx="10"/><text class="tx tb " x="370.0" y="32.0">I/O 1</text><rect class="bx k " x="460" y="10" width="120" height="44" rx="10"/><text class="tx tb " x="520.0" y="32.0">I/O 2</text><rect class="bx b" x="20" y="100" width="660" height="30" rx="15" style="fill:color-mix(in srgb,var(--blue) 25%,transparent);stroke:var(--blue)"/><text class="tx tb" x="350" y="115" >Single Bus</text><path class="ln " d="M75,54V100" /><path class="ln " d="M220,54V100" /><path class="ln " d="M370,54V100" /><path class="ln " d="M520,54V100" /><circle r="5" class="dot "><animateMotion dur="3s" repeatCount="indefinite" path="M30,115H670"/></circle><circle r="5" class="dot c"><animateMotion dur="3.6s" repeatCount="indefinite" path="M670,115H30"/></circle><rect class="bx o " x="20" y="170" width="200" height="40" rx="10"/><text class="tx tb ts" x="120.0" y="190.0">Address Bus</text><rect class="bx  " x="250" y="170" width="200" height="40" rx="10"/><text class="tx tb ts" x="350.0" y="190.0">Data Bus</text><rect class="bx g " x="480" y="170" width="200" height="40" rx="10"/><text class="tx tb ts" x="580.0" y="190.0">Control Bus</text></svg><figcaption>في الـ Single Bus يستخدم جهاز واحد فقط الـ Bus في كل لحظة</figcaption></figure><p><mark>سعة العنونة:</mark> إذا كان عدد خطوط العنوان <code>n</code> فإن الحاسب يستطيع عنونة <code>2<sup>n</sup></code> موضعًا. وسعة الذاكرة بالـ bytes = عدد المواضع × (عرض الكلمة ÷ 8).</p><div class="widget" data-w="addr"><h4>🧪 جرّب بنفسك: حاسبة سعة العنونة</h4><label>خطوط العنوان n <input type="number" name="n" value="16" min="1" max="40"></label><label>عرض الكلمة (bit) <input type="number" name="w" value="8" min="1" max="128"></label><div class="out"></div></div><div class="co exam"><b class="t">🎓 للامتحان</b>تقابل 10 خطوط عنوان 1 K موضع، و20 خطًا تقابل 1 M، و30 خطًا تقابل 1 G.</div>
+</section>
+<section class="lesson rv" id="l4" data-n="1.4" data-t="تنفيذ البرنامج المخزّن">
+<div class="lh"><span class="ln">1.4</span><h2>تنفيذ البرنامج المخزّن<small>Stored Program Execution</small></h2></div>
+<p>في الحاسب الحديث يُخزَّن <mark>البرنامج والبيانات معًا في الذاكرة</mark> (مفهوم <e>Stored-Program</e>). يحتفظ مسجّل <k>PC</k> بعنوان الأمر التالي، ويبدأ المعالج بتكرار الخطوات: <e>Fetch</e> فـ <e>Decode</e> فـ <e>Execute</e>.</p><figure class="fig"><svg viewBox="0 0 700 260" role="img" aria-label="stored program"><rect class="bx c" x="330" y="20" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="35">LOAD 10</text><text class="tx ts mono tm" x="300" y="35">0</text><rect class="bx c" x="330" y="54" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="69">ADD 11</text><text class="tx ts mono tm" x="300" y="69">1</text><rect class="bx c" x="330" y="88" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="103">STORE 12</text><text class="tx ts mono tm" x="300" y="103">2</text><rect class="bx c" x="330" y="122" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="137">HALT</text><text class="tx ts mono tm" x="300" y="137">3</text><rect class="bx g" x="330" y="156" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="171">5</text><text class="tx ts mono tm" x="300" y="171">10</text><rect class="bx g" x="330" y="190" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="205">7</text><text class="tx ts mono tm" x="300" y="205">11</text><rect class="bx g" x="330" y="224" width="150" height="30" rx="6"/><text class="tx ts mono" x="405" y="239">—</text><text class="tx ts mono tm" x="300" y="239">12</text><rect class="bx o " x="40" y="60" width="120" height="50" rx="10"/><text class="tx tb " x="100.0" y="76.0">PC</text><text class="tx ts tm" x="100.0" y="95.0">يشير إلى الأمر التالي</text><path class="ln o flow" d="M160,85H290" marker-end="url(#aO)" /><text class="tx ts tc" x="520" y="60" >أوامر البرنامج</text><text class="tx ts tg" x="520" y="230" >بيانات</text><rect fill="none" stroke="var(--orange)" stroke-width="2.5" rx="8" x="325" y="16" width="160" height="38"><animate attributeName="y" values="16;50;84;118" dur="8s" calcMode="discrete" repeatCount="indefinite"/></rect></svg><figcaption>يتحرّك الإطار البرتقالي على الأوامر بالتتابع وفق قيمة الـ PC</figcaption></figure><p>جرّب بنفسك المعالج التعليمي المبسّط، وراقب أي مسجّل يتغيّر في كل خطوة:</p><div class="widget" data-w="cpu"><h4>🧪 جرّب بنفسك: معالج بسيط خطوة بخطوة</h4><p style="font-size:.9rem;color:var(--muted);margin-bottom:6px">البرنامج: <code>LOAD 10</code> ثم <code>ADD 11</code> ثم <code>STORE 12</code> ثم <code>HALT</code>. وتحتوي الذاكرة على M[10]=5 و M[11]=7.</p><div class="regs"></div><div class="tw"><table class="memt" style="min-width:0"></table></div><div class="ctl"><button class="wb" data-b="step">Step ⏭</button><button class="wb" data-b="auto">▶ Auto</button><button class="wb" data-b="reset">Reset ↺</button></div><div class="out"></div></div>
+</section>
+<section class="lesson rv" id="l5" data-n="1.5" data-t="قياس الأداء وقانون Amdahl">
+<div class="lh"><span class="ln">1.5</span><h2>قياس الأداء وقانون Amdahl<small>Performance Measurement</small></h2></div>
+<p>الحاسب الأسرع هو الذي ينفّذ البرنامج في <mark>أقل زمن</mark>. المعادلة الأساسية:</p>
+<div class="eq">CPU Time = <b>IC</b> × <b>CPI</b> × <b>T</b> = (IC × CPI) / Clock Rate</div>
+<ul><li><e>IC</e> (Instruction Count): عدد أوامر البرنامج، ويتأثر بالـ ISA والمترجم.</li><li><e>CPI</e> (Cycles Per Instruction): متوسط الدورات لكل أمر، ويتأثر بالـ Organization.</li><li><e>T</e>: زمن الدورة = 1 ÷ تردد الساعة.</li></ul><div class="widget" data-w="perf"><h4>🧪 جرّب بنفسك: حاسبة CPU Time</h4><label>IC (مليون) <input type="number" name="ic" value="1000" min="1"></label><label>CPI <input type="number" name="cpi" value="2" min="0.1" step="0.1"></label><label>Clock (GHz) <input type="number" name="ghz" value="2" min="0.1" step="0.1"></label><div class="out"></div></div><h3>قانون Amdahl</h3><p>إذا حُسِّن جزء نسبته <e>P</e> من البرنامج بمعامل <e>S</e> فإن التسارع الكلي:</p><div class="eq">Speedup = 1 / [ (1 − <b>P</b>) + <b>P</b> / <b>S</b> ]</div><div class="widget" data-w="amdahl"><h4>🧪 جرّب بنفسك: Amdahl's Law</h4><label>P (نسبة الجزء المحسَّن) <input type="range" name="p" min="0" max="100" value="60"><b data-v="p"></b></label><br><label>S (معامل التحسين) <input type="range" name="s" min="1" max="100" value="10"><b data-v="s"></b></label><div class="out"></div></div><div class="co exam"><b class="t">🎓 للامتحان</b>زيادة سرعة الساعة وحدها لا تضمن أداءً أفضل إذا زاد الـ <e>CPI</e> بالنسبة نفسها.</div>
+</section>
+
+<section class="lesson summary" id="sum" data-n="★" data-t="ملخص الوحدة"><div class="lh"><span class="ln">★</span><h2>ملخص الوحدة<small>Key Takeaways</small></h2></div><ul><li><k>Organization</k> هي التنفيذ الفعلي للعتاد: الإشارات والوحدات والتوصيلات.</li><li>الوحدات الخمس: <e>Input</e> و<e>Memory</e> و<e>ALU</e> و<e>Control</e> و<e>Output</e>.</li><li>عدد خطوط العنوان n يتيح <e>2<sup>n</sup></e> موضعًا في الذاكرة.</li><li><e>CPU Time = IC × CPI × T</e>.</li></ul></section>
+<div class="pn"><a class="pv" href="../index.html"><small>→ رجوع</small><b>الصفحة الرئيسية</b></a><a class="nx" href="unit-2.html" style="--c:#06b6d4"><small>الوحدة التالية ←</small><b>نقل المسجّلات والعمليات الدقيقة</b></a></div>
+</main></div>
+<footer class="foot">
+<div class="wrap">
+ <div class="fgrid">
+  <div class="fcol fabout">
+   <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Organization</small></span></a>
+   <p>منصّة تعليمية تشرح مواد كلية الحاسبات والمعلومات بأسلوب مبسّط، يجمع بين الشرح العربي الواضح والمصطلحات الإنجليزية والرسومات التوضيحية والتجارب التفاعلية.</p>
+   <div class="fsoc">
+    <a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener" aria-label="الصفحة الشخصية على Facebook" title="الصفحة الشخصية" style="--c:#1877f2"><svg class="fill" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.8v8h3.2z"/></svg></a>
+    <a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener" aria-label="صفحة الأكاديمية على Facebook" title="صفحة الأكاديمية" style="--c:#4c8dff"><svg viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></a>
+    <a href="https://t.me/Muh_Syd" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram" style="--c:#29a9eb"><svg class="fill" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.7.9z"/></svg></a>
+    <a href="https://wa.me/201104534626" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="--c:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.7 7.6c-.4.7-.4 1.7.3 3 1 1.8 2.4 3.1 4.2 3.9 1 .4 1.7.2 2.1-.2l.5-.8-1.9-1.1-.8.7c-.8-.3-1.9-1.4-2.3-2.3l.6-.6-.9-2z"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol">
+   <h4>روابط سريعة</h4>
+   <ul class="flinks">
+    <li><a href="../index.html#top">الرئيسية</a></li><li><a href="../index.html#about">عن المادة</a></li><li><a href="../index.html#units">فهرس الوحدات</a></li><li><a href="../index.html#instructor">المهندس</a></li><li><a href="../index.html#contact">تواصل معنا</a></li>
+   </ul>
+  </div>
+  <div class="fcol funits">
+   <h4>وحدات المادة</h4>
+   <ul class="flinks"><li><a href="unit-1.html"><b>01</b>مقدمة في تنظيم الحاسب</a></li><li><a href="unit-2.html"><b>02</b>نقل المسجّلات والعمليات الدقيقة</a></li><li><a href="unit-3.html"><b>03</b>تنظيم وتصميم الحاسب الأساسي</a></li><li><a href="unit-4.html"><b>04</b>التحكم المبرمج Microprogrammed Control</a></li><li><a href="unit-5.html"><b>05</b>تنظيم وحدة المعالجة المركزية</a></li><li><a href="unit-6.html"><b>06</b>الحساب في الحاسب Computer Arithmetic</a></li><li><a href="unit-7.html"><b>07</b>المعالجة المتوازية والـ Pipeline</a></li><li><a href="unit-8.html"><b>08</b>تنظيم الإدخال والإخراج</a></li><li><a href="unit-9.html"><b>09</b>تنظيم الذاكرة</a></li></ul>
+  </div>
+  <div class="fcol">
+   <h4>تواصل معنا</h4>
+   <ul class="fcontact">
+    <li><span>Telegram</span><a href="https://t.me/Muh_Syd" target="_blank" rel="noopener">@Muh_Syd</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/201104534626" target="_blank" rel="noopener">01104534626</a></li>
+    <li><span>الصفحة الشخصية</span><a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><span>صفحة الأكاديمية</span><a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener">Facebook</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="fbar">
+  <p>إعداد وشرح: <b>Eng: Muhammad Sayed</b> — Software Engineer</p>
+  <button class="totop" id="toTop" type="button" aria-label="العودة إلى الأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>إلى الأعلى</button>
+ </div>
+</div>
+</footer>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</body></html>
